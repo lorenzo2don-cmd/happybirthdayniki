@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#09050a" />
+<title>For My Favourite Human ♡</title>
+<style>
+  :root{--pink:#ff69b4;--hot:#ff2f92;--soft:#ffc1df;--bg:#09050a;--card:rgba(28,10,23,.78)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:#fff0f7;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+  #matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.45;pointer-events:none}
+  .glow{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(110px);opacity:.18;pointer-events:none;z-index:0;background:#ff2f92;top:10%;left:-170px}
+  .glow.two{background:#a600ff;left:auto;right:-200px;top:55%;opacity:.13}
+  main{position:relative;z-index:1}
+  .hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 22px 55px;position:relative}
+  .hero-inner{max-width:850px;animation:rise 1.2s ease both}
+  .eyebrow{letter-spacing:.32em;text-transform:uppercase;color:var(--soft);font:11px Arial,sans-serif}
+  h1{font-size:clamp(3.1rem,10vw,7.4rem);line-height:.98;margin:25px 0 20px;font-weight:normal;text-shadow:0 0 24px #ff4da688}
+  h1 span,.pink{color:var(--pink)}
+  .subtitle{font:clamp(14px,2vw,18px)/1.8 Arial,sans-serif;color:#f4cddd;max-width:580px;margin:0 auto 32px}
+  .heart{display:inline-block;color:var(--hot);animation:beat 1.25s infinite;filter:drop-shadow(0 0 12px #ff4d9c)}
+  .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid #ff8ac4;background:linear-gradient(135deg,#ff4fa0,#a51a68);color:white;padding:14px 23px;border-radius:999px;text-decoration:none;font:600 13px Arial,sans-serif;letter-spacing:.04em;box-shadow:0 0 28px #ff4d9c44;transition:.25s;cursor:pointer}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 0 38px #ff4d9c88}
+  .scroll{position:absolute;bottom:25px;left:0;right:0;color:#d99ab9;font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;animation:bob 2s infinite}
+  section{padding:85px 20px;display:flex;justify-content:center}
+  .panel{width:min(760px,100%);padding:clamp(25px,6vw,55px);border:1px solid #ff7fba55;border-radius:25px;background:linear-gradient(145deg,rgba(38,12,29,.88),rgba(12,7,14,.88));box-shadow:0 15px 70px #0008, inset 0 0 35px #ff4d9c0b;backdrop-filter:blur(9px);text-align:center}
+  .mini{font:10px Arial,sans-serif;letter-spacing:.3em;color:#ff9bc9;text-transform:uppercase}
+  h2{font-size:clamp(2rem,6vw,3.4rem);font-weight:normal;margin:16px 0 22px}
+  .message{font:16px/2 Arial,sans-serif;color:#f4d8e6;text-align:left;white-space:pre-line}
+  .signature{font-size:25px;color:var(--pink);margin-top:30px;font-style:italic}
+  .memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+  .memory{min-height:125px;border:1px solid #ff78b344;border-radius:16px;background:linear-gradient(145deg,#40152f99,#160b16);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:15px;color:#ffd7e9;font:12px Arial,sans-serif}
+  .memory b{font-size:27px;font-weight:normal}
+  .wish{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.7;color:#ffe2ef}
+  footer{text-align:center;padding:35px 15px 55px;color:#bd789c;font:11px Arial,sans-serif;letter-spacing:.12em}
+  .float-heart{position:fixed;bottom:-30px;z-index:2;pointer-events:none;color:#ff72b6;text-shadow:0 0 15px #ff2f92;animation:floatUp linear forwards}
+  .spark{color:#ff9bc9}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+  @keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  @keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  @media(max-width:560px){.memory-grid{grid-template-columns:1fr}.memory{min-height:90px}.panel{border-radius:19px}.message{text-align:left;font-size:14px}}
+
+  /* Birthday candle intro — styled to match the pink Matrix page */
+  body.intro-open{overflow:hidden}
+  #birthdayIntro{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    padding:24px 16px;text-align:center;background:rgba(9,5,10,.94);overflow:hidden;
+    transition:opacity .9s ease,visibility .9s ease}
+  #birthdayIntro:before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 48%,rgba(255,47,146,.18),transparent 58%)}
+  #birthdayIntro.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+  .intro-content{position:relative;z-index:1;width:min(620px,100%);animation:introRise 1s ease both}
+  .intro-kicker{font:11px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#ff9bc9}
+  .intro-title{font:normal clamp(2.4rem,8vw,4.6rem)/1.05 Georgia,serif;color:#fff0f7;
+    margin:18px 0 10px;text-shadow:0 0 26px #ff4da688}
+  .intro-title span{color:#ff69b4}
+  .intro-copy{font:14px/1.7 Arial,sans-serif;color:#f4cddd;margin:0 auto;max-width:430px}
+  .intro-cake-wrap{width:100%;display:flex;align-items:center;justify-content:center;margin:8px auto 12px}
+  .intro-cake{position:relative;width:min(440px,92vw);height:auto;filter:drop-shadow(0 12px 24px #ff2f9240);animation:cakeHover 3s ease-in-out infinite}
+  .cake-art{display:block;width:100%;height:auto;overflow:visible}
+  .svg-flame{transform-box:fill-box;transform-origin:50% 100%;animation:candleFlicker .18s ease-in-out infinite alternate}
+  .cake-plate{position:absolute;bottom:4px;left:0;width:270px;height:22px;border-radius:50%;
+    background:linear-gradient(#ffe4f1,#b84b83);box-shadow:0 7px 22px #ff2f9233}
+  .cake-base{position:absolute;bottom:24px;left:19px;width:232px;height:76px;border-radius:13px 13px 19px 19px;
+    background:linear-gradient(90deg,#8e1c5b,#f06cab 48%,#9e2365);border:1px solid #ffb6d8}
+  .cake-top{position:absolute;bottom:92px;left:34px;width:202px;height:59px;border-radius:50% 50% 13px 13px;
+    background:linear-gradient(90deg,#ffd0e6,#fff0f8 50%,#f7a8d0);box-shadow:inset 0 -7px 0 #e87db2}
+  .cake-drip{position:absolute;top:29px;width:16px;height:24px;background:#fff0f8;border-radius:0 0 10px 10px}
+  .cake-drip.d1{left:35px;height:18px}.cake-drip.d2{left:78px;height:26px}.cake-drip.d3{left:130px;height:19px}.cake-drip.d4{left:171px;height:24px}
+  .cake-dot{position:absolute;bottom:110px;width:11px;height:11px;border-radius:50%;background:#ff4f9d;box-shadow:0 0 10px #ff69b4}
+  .cake-dot.p1{left:63px}.cake-dot.p2{left:128px;bottom:118px}.cake-dot.p3{left:190px}
+  .intro-candle{position:absolute;bottom:145px;width:12px;height:48px;border-radius:4px;
+    background:repeating-linear-gradient(135deg,#fff4fa 0 7px,#ff69b4 7px 13px);
+    box-shadow:inset -3px 0 4px #8e1c5b66;z-index:3}
+  .intro-candle:nth-of-type(1){left:73px}.intro-candle:nth-of-type(2){left:112px;bottom:151px}
+  .intro-candle:nth-of-type(3){left:151px}
+  .intro-candle:nth-of-type(4){left:190px;bottom:151px}
+  .intro-wick{position:absolute;top:-6px;left:5px;width:2px;height:7px;background:#ffe5f0}
+  .intro-flame{position:absolute;left:-6px;top:-34px;width:24px;height:34px;border-radius:55% 55% 50% 50%;
+    background:radial-gradient(ellipse at 50% 72%,#fff 0 12%,#fff1a8 24%,#ffbd45 52%,#ff5c9e 100%);
+    filter:drop-shadow(0 0 9px #ff83bd);transform-origin:50% 90%;animation:candleFlicker .17s infinite alternate}
+  .intro-flame:after{content:"";position:absolute;left:8px;top:10px;width:8px;height:15px;border-radius:50%;background:#fff8d9}
+  .intro-smoke{display:none;position:absolute;left:5px;top:-31px;width:6px;height:30px;border-left:2px solid #e7b6d0;border-radius:50%;animation:smokeDrift 1.4s ease-out forwards}
+  .intro-candle.blown .intro-flame{display:none}.intro-candle.blown .intro-smoke{display:block}
+  .intro-btn{margin-top:7px}
+  .intro-hint{font:11px Arial,sans-serif;color:#d99ab9;letter-spacing:.12em;margin-top:14px}
+  .intro-confetti{position:fixed;top:-15px;z-index:30;width:7px;height:13px;pointer-events:none;animation:introConfetti 3.2s linear forwards}
+  @keyframes introRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes cakeHover{0%,100%{transform:translateY(4px)}50%{transform:translateY(-7px)}}
+  @keyframes candleFlicker{from{transform:rotate(-5deg) scale(.94)}to{transform:rotate(5deg) scale(1.07)}}
+  @keyframes smokeDrift{0%{opacity:.75;transform:translateY(0) scale(1)}100%{opacity:0;transform:translate(12px,-34px) scale(2.2)}}
+  @keyframes introConfetti{to{transform:translateY(110vh) rotate(650deg);opacity:.2}}
+  @media(max-width:480px){.intro-cake-wrap{transform:scale(.9);margin:-4px auto}.intro-hint{line-height:1.6}}
+
+</style>
+</head>
+<body class="intro-open">
+
+<div id="birthdayIntro" role="dialog" aria-label="Birthday candle surprise">
+  <div class="intro-content">
+    <div class="intro-kicker">✦ a day full of sparkles ✦</div>
+    <h1 class="intro-title">Make a <span>wish</span> ♡</h1>
+    <p class="intro-copy">Before you enter this little pink universe, make a wish and blow out the candles.</p>
+    <div class="intro-cake-wrap" aria-hidden="true">
+      <div class="intro-cake">
+        <svg class="cake-art" viewBox="0 0 440 330" role="img" aria-label="A pink birthday cake with four lit candles">
+          <defs>
+            <linearGradient id="cakeSide" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#9b245f"/><stop offset=".24" stop-color="#e85b9e"/>
+              <stop offset=".55" stop-color="#ffacd1"/><stop offset=".82" stop-color="#e85b9e"/><stop offset="1" stop-color="#8e1c5b"/>
+            </linearGradient>
+            <linearGradient id="cream" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff8fc"/><stop offset="1" stop-color="#f6b9d7"/>
+            </linearGradient>
+            <linearGradient id="topPink" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff0f8"/><stop offset=".55" stop-color="#ffc3df"/><stop offset="1" stop-color="#e879b1"/>
+            </linearGradient>
+            <linearGradient id="candlePink" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffb8d9"/><stop offset=".5" stop-color="#fff6fb"/><stop offset="1" stop-color="#e65a9b"/>
+            </linearGradient>
+            <radialGradient id="flame" cx=".5" cy=".72" r=".7">
+              <stop offset="0" stop-color="#fffde2"/><stop offset=".35" stop-color="#ffe27b"/><stop offset=".72" stop-color="#ff9b45"/><stop offset="1" stop-color="#ff4e9a" stop-opacity=".1"/>
+            </radialGradient>
+            <filter id="cakeShadow" x="-30%" y="-30%" width="160%" height="180%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- plate -->
+          <ellipse cx="220" cy="291" rx="177" ry="19" fill="#64123e" opacity=".35"/>
+          <ellipse cx="220" cy="279" rx="178" ry="22" fill="#ffd9eb" stroke="#ff9bc9" stroke-width="3"/>
+          <ellipse cx="220" cy="275" rx="158" ry="13" fill="#fff4fa"/>
+          <!-- cake body -->
+          <g filter="url(#cakeShadow)">
+            <path d="M67 151 Q220 113 373 151 L373 253 Q220 293 67 253Z" fill="url(#cakeSide)" stroke="#ffb5d8" stroke-width="2"/>
+            <path d="M68 190 Q220 229 372 190 L372 214 Q220 255 68 214Z" fill="#ffe3ef" opacity=".9"/>
+            <path d="M68 214 Q220 255 372 214 L372 236 Q220 277 68 236Z" fill="#d9478d" opacity=".42"/>
+            <!-- top icing -->
+            <ellipse cx="220" cy="151" rx="153" ry="45" fill="url(#topPink)" stroke="#fff1f8" stroke-width="3"/>
+            <path d="M68 151 Q82 170 95 159 Q108 147 120 166 Q133 185 148 164 Q164 145 178 165 Q193 185 207 163 Q221 143 236 164 Q250 184 265 162 Q280 143 295 163 Q310 183 325 161 Q341 144 355 160 Q366 169 373 151"
+              fill="none" stroke="#fff9fc" stroke-width="13" stroke-linecap="round"/>
+            <!-- drips -->
+            <path d="M92 166 Q91 184 101 185 Q111 184 109 168 M145 171 Q142 195 154 197 Q166 195 162 169 M207 171 Q204 192 216 194 Q228 192 225 169 M276 169 Q273 191 285 193 Q297 191 294 166 M338 165 Q336 184 347 185 Q358 183 356 161"
+              fill="#fff8fc" stroke="#fff8fc" stroke-width="7" stroke-linecap="round"/>
+            <!-- piped cream swirls -->
+            <g fill="#fff8fc" stroke="#f5b8d5" stroke-width="1.5">
+              <circle cx="99" cy="147" r="10"/><circle cx="151" cy="130" r="10"/><circle cx="220" cy="119" r="10"/><circle cx="289" cy="130" r="10"/><circle cx="341" cy="147" r="10"/>
+            </g>
+            <!-- strawberries -->
+            <g>
+              <path d="M130 126 C115 109 127 91 143 99 C158 88 172 105 157 124 Q144 140 130 126Z" fill="#d82f70"/>
+              <path d="M138 101 l-7 -9 12 5 7 -9 2 12" fill="#63a86c"/>
+              <path d="M280 125 C264 108 277 91 293 99 C308 88 322 105 307 124 Q294 140 280 125Z" fill="#d82f70"/>
+              <path d="M288 101 l-7 -9 12 5 7 -9 2 12" fill="#63a86c"/>
+            </g>
+            <!-- sprinkles -->
+            <g stroke-linecap="round" stroke-width="4">
+              <path d="M181 143l8 -5 M199 157l7 3 M245 140l8 -4 M260 157l8 2 M166 169l7 -3 M320 171l7 -3" stroke="#ff4f9d"/>
+              <path d="M177 125l7 4 M238 126l6 4 M311 143l6 4 M116 166l6 3" stroke="#f3b943"/>
+              <path d="M196 178l6 -3 M251 178l6 -3 M333 158l6 3" stroke="#a85ad1"/>
+            </g>
+          </g>
+          <!-- four striped candles -->
+          <g class="svg-candles">
+            <g transform="translate(145 0)">
+              <rect x="-7" y="60" width="14" height="76" rx="5" fill="url(#candlePink)" stroke="#fff0f8" stroke-width="1.5"/>
+              <path d="M-6 77l12 -10 M-6 101l12 -10 M-6 125l12 -10" stroke="#ff69b4" stroke-width="5" opacity=".85"/>
+              <path d="M0 59v-9" stroke="#fff0f7" stroke-width="2"/>
+              <path class="svg-flame" d="M0 49 C-20 30 -7 10 0 0 C8 12 20 31 0 49Z" fill="url(#flame)" filter="drop-shadow(0 0 8px #ff8ac4)"/>
+              <ellipse cx="0" cy="35" rx="4" ry="8" fill="#fffde5"/>
+            </g>
+            <g transform="translate(195 0)">
+              <rect x="-7" y="44" width="14" height="92" rx="5" fill="url(#candlePink)" stroke="#fff0f8" stroke-width="1.5"/>
+              <path d="M-6 64l12 -10 M-6 89l12 -10 M-6 114l12 -10" stroke="#ff69b4" stroke-width="5" opacity=".85"/>
+              <path d="M0 43v-9" stroke="#fff0f7" stroke-width="2"/>
+              <path class="svg-flame" d="M0 34 C-20 15 -7 -5 0 -15 C8 -3 20 16 0 34Z" fill="url(#flame)" filter="drop-shadow(0 0 8px #ff8ac4)"/>
+              <ellipse cx="0" cy="20" rx="4" ry="8" fill="#fffde5"/>
+            </g>
+            <g transform="translate(245 0)">
+              <rect x="-7" y="54" width="14" height="82" rx="5" fill="url(#candlePink)" stroke="#fff0f8" stroke-width="1.5"/>
+              <path d="M-6 75l12 -10 M-6 100l12 -10 M-6 124l12 -10" stroke="#ff69b4" stroke-width="5" opacity=".85"/>
+              <path d="M0 53v-9" stroke="#fff0f7" stroke-width="2"/>
+              <path class="svg-flame" d="M0 44 C-20 25 -7 5 0 -5 C8 7 20 26 0 44Z" fill="url(#flame)" filter="drop-shadow(0 0 8px #ff8ac4)"/>
+              <ellipse cx="0" cy="30" rx="4" ry="8" fill="#fffde5"/>
+            </g>
+            <g transform="translate(295 0)">
+              <rect x="-7" y="65" width="14" height="71" rx="5" fill="url(#candlePink)" stroke="#fff0f8" stroke-width="1.5"/>
+              <path d="M-6 83l12 -10 M-6 107l12 -10 M-6 128l12 -10" stroke="#ff69b4" stroke-width="5" opacity=".85"/>
+              <path d="M0 64v-9" stroke="#fff0f7" stroke-width="2"/>
+              <path class="svg-flame" d="M0 55 C-20 36 -7 16 0 6 C8 18 20 37 0 55Z" fill="url(#flame)" filter="drop-shadow(0 0 8px #ff8ac4)"/>
+              <ellipse cx="0" cy="41" rx="4" ry="8" fill="#fffde5"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <button class="btn intro-btn" id="blowBirthdayCandles" type="button">🌬 Blow the candles</button>
+    <div class="intro-hint" id="introHint">Close your eyes. Your wish is just for you.</div>
+  </div>
+</div>
+
+<canvas id="matrix" aria-hidden="true"></canvas><div class="glow"></div><div class="glow two"></div>
+<main>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">a little universe made for you ✦</div>
+      <h1>Happy Birthday,<br><span>Nikitha</span> <i class="heart">♡</i></h1>
+      <p class="subtitle">If I could put every reason I adore you into the stars, the whole sky would be glowing pink tonight.</p>
+      <a class="btn" href="#letter">Open your little surprise <span>♡</span></a>
+    </div>
+    <div class="scroll">scroll into our little universe ↓</div>
+  </header>
+
+  <section id="letter">
+    <article class="panel">
+      <div class="mini">from my heart to yours</div>
+      <h2>To my <span class="pink">favourite</span> person</h2>
+      <div class="message" id="letterText">Happy birthday, Niki_ma 💗
+
+This year hasn't been easy for us. We've faced so many struggles, fights and changes, and maybe we've become a little more mature. Sometimes I doubt whether we'll reach our happy ending, but deep down, I still believe in us. 🥹
+
+No matter how many fights we have or how much time we spend without talking, one thing will never change: I LOVE YOU, AND I ALWAYS WILL. You're my comfort, my strength and my favourite person. 🫂❤️
+
+I know I'm short-tempered, and I promise I'll keep improving myself for us. All I wish is that we understand each other, never give up and stop hurting each other.
+
+I LOVEEEE YOU SOOO MUCH DI MA!! 😭💋 ✨</div>
+
+      <div class="signature">Happyyyy Birthday, Chellooo!! 🫂❤️ ♡</div>
+    </article>
+  </section>
+
+  <section>
+    <div class="panel">
+      <div class="mini">tiny things, endless love</div>
+      <h2>Reasons you're <span class="pink">magic</span></h2>
+      <p class="subtitle">A few little reminders, because one birthday message could never be enough.</p>
+      <a class="btn" href="gallery.html">
+        Continue ♡
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <div class="mini">one last birthday wish</div>
+      <h2>Keep being <span class="pink">wonderful</span></h2>
+      <p class="wish">May your life be as soft as a sunset, as bright as a thousand stars, and as beautiful as the happiness you bring into my world(Niki..). <span class="heart">♥</span></p>
+      <p class="subtitle" style="margin-top:25px">Happy birthday, my favourite human.love you more than this little website cant show</p>
+      <button class="btn" id="moreHearts">Send you a 21122003 hearts 💗</button>
+    </div>
+  </section>
+  <footer>MADE WITH A WHOLE LOT OF LOVE <span class="spark">✦</span> JUST FOR NIKI</footer>
+</main>
+<script>
+
+// Birthday candle intro: blow the candles to reveal the original birthday page.
+const birthdayIntro=document.getElementById('birthdayIntro');
+const blowBirthdayCandles=document.getElementById('blowBirthdayCandles');
+if(blowBirthdayCandles){
+  blowBirthdayCandles.addEventListener('click',()=>{
+    blowBirthdayCandles.disabled=true;
+    blowBirthdayCandles.textContent='♡ Your wish is on its way...';
+    document.querySelectorAll('.svg-flame').forEach((flame,index)=>{setTimeout(()=>{flame.style.opacity='0';flame.style.transform='scale(.2) translateY(12px)';},index*100);});
+    document.getElementById('introHint').textContent='A little wish, a little magic, and a whole lot of love.';
+    setTimeout(()=>{
+      for(let i=0;i<65;i++){
+        const bit=document.createElement('i');
+        bit.className='intro-confetti';
+        bit.style.left=Math.random()*100+'vw';
+        bit.style.background=['#ff69b4','#ffb6d8','#fff0f7','#d94691','#a600ff'][Math.floor(Math.random()*5)];
+        bit.style.animationDelay=(Math.random()*.6)+'s';
+        bit.style.animationDuration=(2.4+Math.random()*2)+'s';
+        document.body.appendChild(bit);
+        setTimeout(()=>bit.remove(),5000);
+      }
+      birthdayIntro.classList.add('dismissed');
+      document.body.classList.remove('intro-open');
+      setTimeout(()=>birthdayIntro.remove(),1000);
+    },1250);
+  });
+}
+
+// Pink Matrix rain
+const canvas=document.getElementById('matrix'),ctx=canvas.getContext('2d');
+let w,h,cols,drops,fontSize=16;
+const chars='01♡♥✦＋＊アイウエオカキクケコ';
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;cols=Math.floor(w/fontSize);drops=Array(cols).fill(1)}
+resize();addEventListener('resize',resize);
+function draw(){ctx.fillStyle='rgba(9,5,10,0.10)';ctx.fillRect(0,0,w,h);ctx.font=fontSize+'px monospace';for(let i=0;i<drops.length;i++){const ch=chars[Math.floor(Math.random()*chars.length)];ctx.fillStyle=Math.random()>.94?'#fff0f8':'#ff5cab';ctx.globalAlpha=.25+Math.random()*.65;ctx.fillText(ch,i*fontSize,drops[i]*fontSize);ctx.globalAlpha=1;if(drops[i]*fontSize>h&&Math.random()>.975)drops[i]=0;drops[i]++}}
+setInterval(draw,48);
+// Floating hearts
+function heart(){const el=document.createElement('span');el.className='float-heart';el.textContent=['♡','♥','✧','💗'][Math.floor(Math.random()*4)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(14+Math.random()*22)+'px';el.style.animationDuration=(5+Math.random()*6)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),11500)}
+setInterval(heart,850);
+document.getElementById('moreHearts').addEventListener('click',()=>{for(let i=0;i<45;i++)setTimeout(heart,i*65)});
+</script>
+<audio id="bgMusic" loop>
+    <source src="audio/bgm.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const music = document.getElementById("bgMusic");
+
+    document.addEventListener("click", function startMusic() {
+        music.play();
+        document.removeEventListener("click", startMusic);
+    }, { once: true });
+</script>
+</body>
+</html>
